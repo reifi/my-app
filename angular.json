@@ -19,21 +19,26 @@
       "i18n": {
         "locales": {
           "it": {
-            "translation": "messages.it.xlf"
+            "translation": "messages.it.xlf",
+            "subPath": "it"
           }
         },
         "sourceLocale": {
-          "code": "de-AT"
+          "code": "de-AT",
+          "subPath": "de-AT"
         }
       },
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:browser",
+          "builder": "@angular-devkit/build-angular:browser-esbuild",
           "options": {
             "outputPath": "dist/my-app",
             "index": "src/index.html",
             "main": "src/main.ts",
-            "polyfills": "src/polyfills.ts",
+            "polyfills": [
+              "zone.js",
+              "@angular/localize/init"
+            ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "less",
             "assets": [
@@ -90,6 +95,13 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "prebundle": {
+              "exclude": [
+                "bla"
+              ]
+            }
+          },
           "configurations": {
             "production": {
               "buildTarget": "my-app:build:production"
